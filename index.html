@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AdSpace - Premium Billboard Booking Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #07090e;
+            --card: rgba(15, 19, 31, 0.8);
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --secondary: #10b981;
+            --text: #f3f4f6;
+            --muted: #9ca3af;
+            --border: rgba(255, 255, 255, 0.08);
+            --radius: 12px;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body { 
+            background: radial-gradient(circle at 80% 10%, rgba(99, 102, 241, 0.15), transparent 45%), 
+                        radial-gradient(circle at 15% 75%, rgba(16, 185, 129, 0.08), transparent 45%), var(--bg);
+            color: var(--text); 
+            font-family: 'Inter', sans-serif; 
+            line-height: 1.6; 
+            padding: 0 1.5rem; 
+        }
+        h1, h2, h3 { font-family: 'Plus Jakarta Sans', sans-serif; color: white; }
+        a { color: inherit; text-decoration: none; transition: 0.2s; }
+        a:hover { color: white; }
+        .container { max-width: 1000px; margin: 0 auto; padding: 4rem 0; }
+        .text-center { text-align: center; }
+        
+        header, footer { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 0; border-bottom: 1px solid var(--border); }
+        footer { border-top: 1px solid var(--border); border-bottom: none; margin-top: 4rem; font-size: 0.85rem; color: var(--muted); }
+        section { padding: 5rem 0; border-bottom: 1px solid var(--border); }
+        
+        h1 { font-size: 3.5rem; line-height: 1.15; margin-bottom: 1.25rem; font-weight: 800; }
+        @media (max-width: 768px) { h1 { font-size: 2.4rem; } }
+        h2 { font-size: 2.2rem; margin-bottom: 1rem; font-weight: 800; }
+        p { color: var(--muted); margin-bottom: 1.5rem; font-size: 1.05rem; }
+        
+        .btn { display: inline-flex; align-items: center; background: var(--primary); color: white; padding: 0.8rem 1.6rem; border-radius: 8px; border: none; cursor: pointer; font-weight: 600; transition: 0.2s; }
+        .btn:hover { background: var(--primary-hover); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4); }
+        .btn-sec { background: var(--card); border: 1px solid var(--border); backdrop-filter: blur(8px); }
+        .btn-sec:hover { background: rgba(255, 255, 255, 0.03); }
+        
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 2rem; margin-top: 2rem; }
+        .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; display: flex; flex-direction: column; gap: 0.8rem; backdrop-filter: blur(8px); transition: 0.3s; }
+        .card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,0.15); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .card img { width: 100%; height: 180px; object-fit: cover; border-radius: 8px; }
+        
+        .badge { display: inline-block; background: rgba(99, 102, 241, 0.15); color: #818cf8; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: bold; width: fit-content; text-transform: uppercase; }
+        .badge-available { background: rgba(16, 185, 129, 0.15); color: #34d399; }
+        .badge-warning { background: rgba(245, 158, 11, 0.15); color: #fbbf24; }
+        .badge-unavailable { background: rgba(156, 163, 175, 0.15); color: #9ca3af; }
+        
+        .controls { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; }
+        input, select { background: var(--card); border: 1px solid var(--border); color: white; padding: 0.65rem 1.2rem; border-radius: 8px; outline: none; }
+        input[type="range"] { width: 100%; accent-color: var(--primary); }
+        
+        .calc-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 2.5rem; }
+        @media (max-width: 768px) { .calc-grid { grid-template-columns: 1fr; } }
+        .calc-output { background: linear-gradient(145deg, rgba(16, 21, 36, 0.9), rgba(11, 14, 24, 0.9)); border-color: rgba(99, 102, 241, 0.3); }
+        .calc-row { display: flex; justify-content: space-between; margin-bottom: 0.75rem; }
+        
+        dialog { background: var(--card); color: white; border: 1px solid var(--border); border-radius: 12px; padding: 2rem; margin: auto; max-width: 420px; width: 90%; backdrop-filter: blur(16px); }
+        dialog::backdrop { background: rgba(0,0,0,0.75); backdrop-filter: blur(4px); }
+        dialog h3 { margin-bottom: 0.5rem; }
+        dialog div { display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 1.5rem; }
+    </style>
+</head>
+<body>
+
+    <header class="container" style="padding: 1.25rem 0;">
+        <a href="#" style="font-weight: 800; font-size: 1.55rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span style="background: var(--primary); padding: 0.25rem 0.55rem; border-radius: 6px; box-shadow: 0 4px 10px rgba(99,102,241,0.3);">Ad</span>Space
+        </a>
+        <nav style="display: flex; gap: 1.75rem; font-weight: 500; font-size: 0.95rem; color: var(--muted);">
+            <a href="#explorer" class="nav-link">Explore</a>
+            <a href="#calculator" class="nav-link">Estimator</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="container" style="text-align: center; max-width: 800px; padding: 7rem 0; border-bottom: none;">
+            <h1>Unmissable Spaces.<br><span style="color: #818cf8; background: linear-gradient(135deg, #ffffff 40%, #818cf8 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Unforgettable Campaigns.</span></h1>
+            <p style="max-width: 600px; margin: 0 auto 2rem auto;">Discover, book, and estimate premium billboard and digital signage locations in Bangalore. Turn commuters into customers with high-impact placements.</p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <a href="#explorer" class="btn">Start Exploring</a>
+                <a href="#calculator" class="btn btn-sec">Calculate Spend</a>
+            </div>
+            <div style="display: flex; justify-content: space-around; flex-wrap: wrap; gap: 2rem; margin-top: 5rem; border-top: 1px solid var(--border); padding-top: 2.5rem;">
+                <div><strong style="font-size: 2rem; color: white;">5,200+</strong><p style="font-size: 0.8rem; margin: 0.25rem 0 0 0; color: var(--muted); text-transform: uppercase;">Locations</p></div>
+                <div><strong style="font-size: 2rem; color: white;">98.4%</strong><p style="font-size: 0.8rem; margin: 0.25rem 0 0 0; color: var(--muted); text-transform: uppercase;">Fill Rate</p></div>
+                <div><strong style="font-size: 2rem; color: white;">380M+</strong><p style="font-size: 0.8rem; margin: 0.25rem 0 0 0; color: var(--muted); text-transform: uppercase;">Daily Views</p></div>
+            </div>
+        </section>
+
+        <section class="container" id="explorer">
+            <h2 class="text-center">Explore Prime Locations</h2>
+            <p class="text-center" style="margin-bottom: 2.5rem;">Filter by format or search location keywords to match your placement target.</p>
+            <div class="controls">
+                <select id="format-filter" style="flex: 1; font-weight: 500;">
+                    <option value="all">All Formats</option>
+                    <option value="digital">Digital Billboards</option>
+                    <option value="static">Static Billboards</option>
+                    <option value="transit">Transit & Shelters</option>
+                </select>
+                <input type="text" id="text-search" placeholder="Search locations or tags..." style="flex: 2;">
+            </div>
+            <div class="grid" id="grid"></div>
+        </section>
+
+        <section class="container" id="calculator" style="border-bottom: none;">
+            <h2 class="text-center">Campaign Estimator</h2>
+            <p class="text-center" style="margin-bottom: 2.5rem;">Configure location scale, reach, and upgrade features for immediate project calculations.</p>
+            <div class="calc-grid">
+                <div class="card">
+                    <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem;">Campaign Settings</h3>
+                    <div style="display: flex; flex-direction: column; gap: 1.25rem; margin-top: 1rem;">
+                        <label>
+                            <span style="font-size: 0.8rem; color: var(--muted); display: block; margin-bottom: 0.35rem; font-weight: 600; text-transform: uppercase;">Traffic Tier</span>
+                            <select id="calc-tier" style="width: 100%;">
+                                <option value="premium">Premium Hubs (₹1,50,000/wk base)</option>
+                                <option value="metropolitan">Metropolitan Centers (₹90,000/wk base)</option>
+                                <option value="standard">Urban Arterials (₹50,000/wk base)</option>
+                            </select>
+                        </label>
+                        <label>
+                            <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 0.35rem; font-weight: 600; text-transform: uppercase;">
+                                <span style="color: var(--muted);">Duration</span>
+                                <span id="weeks-display" style="font-weight: bold; color: var(--primary-light);">4 Weeks</span>
+                            </div>
+                            <input type="range" id="calc-weeks" min="1" max="12" value="4">
+                        </label>
+                        <label>
+                            <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 0.35rem; font-weight: 600; text-transform: uppercase;">
+                                <span style="color: var(--muted);">Weekly Impressions</span>
+                                <span id="impressions-display" style="font-weight: bold; color: var(--primary-light);">250,000</span>
+                            </div>
+                            <input type="range" id="calc-impressions" min="50000" max="1000000" step="50000" value="250000">
+                        </label>
+                        <label style="display: flex; gap: 0.6rem; align-items: center; cursor: pointer; margin-top: 0.5rem; user-select: none;">
+                            <input type="checkbox" id="calc-upgrade" checked style="width: 17px; height: 17px;">
+                            <span style="font-size: 0.9rem; font-weight: 500;">Include Interactive Digital Signage (+15%)</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="card calc-output">
+                    <h3 style="font-size: 1.25rem; font-weight: 700;">Estimation Summary</h3>
+                    <div style="display: flex; flex-direction: column; gap: 1.1rem; margin-top: 1.5rem; height: 100%; justify-content: space-between;">
+                        <div>
+                            <div class="calc-row"><span>Total Impressions Reach</span><strong id="res-reach">1.0 Million</strong></div>
+                            <div class="calc-row"><span>Base Weekly Rate</span><span id="res-weekly">₹1,50,000</span></div>
+                            <div class="calc-row"><span>Upgrade Surcharges</span><span id="res-surcharge">₹22,500</span></div>
+                            <div class="calc-row"><span>Duration Discount</span><span id="res-discount" style="color: var(--secondary); font-weight: bold;">-10%</span></div>
+                        </div>
+                        <div style="border-top: 1px solid var(--border); padding-top: 1.5rem; text-align: center;">
+                            <span style="font-size: 0.8rem; color: var(--muted); text-transform: uppercase; font-weight: 600;">Estimated Budget</span>
+                            <strong id="res-total" style="font-size: 2.4rem; color: var(--secondary); display: block; margin: 0.25rem 0; font-weight: 800;">₹6,21,000</strong>
+                            <button class="btn w-full" id="calc-book" style="justify-content: center; margin-top: 0.5rem;">Lock In Estimate & Pre-book</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="container">
+        <p>&copy; 2026 AdSpace Technologies. All rights reserved.</p>
+        <div style="display: flex; gap: 1.5rem;">
+            <a href="#">Terms</a>
+            <a href="#">Privacy</a>
+            <a href="mailto:hello@adspace.io">Contact</a>
+        </div>
+    </footer>
+
+    <dialog id="modal">
+        <h3 id="modal-name"></h3>
+        <p id="modal-details" style="font-size: 0.9rem; margin: 0.5rem 0 1.5rem 0; color: var(--muted);"></p>
+        <div class="calc-row" style="font-size: 1.05rem;"><span>Weekly Rate</span><strong id="modal-price" style="color: white;"></strong></div>
+        <div style="display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 1.5rem;">
+            <button class="btn" id="modal-confirm" style="padding: 0.5rem 1rem; font-size: 0.9rem;">Configure & Book</button>
+            <button class="btn btn-sec" id="modal-close" style="padding: 0.5rem 1rem; font-size: 0.9rem;">Close</button>
+        </div>
+    </dialog>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const billboards = [
+                { id: 1, name: "MG Road Metro Digital Wall", format: "digital", location: "mgroad", locationName: "MG Road, Bangalore", dimensions: "14' x 48'", impressions: "1.5M Daily", price: 240000, statusText: "Booking Fast", status: "warning", image: "https://images.unsplash.com/photo-1617396900799-f4ec2b43c7ae?auto=format&fit=crop&w=600&q=80" },
+                { id: 2, name: "Indiranagar 100 Feet Road Arch", format: "digital", location: "indiranagar", locationName: "Indiranagar, Bangalore", dimensions: "12m x 4m", impressions: "850K Daily", price: 180000, statusText: "Available Now", status: "available", image: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=600&q=80" },
+                { id: 3, name: "MG Road Metro Station Kiosks", format: "transit", location: "mgroad", locationName: "MG Road, Bangalore", dimensions: "55\" Screen", impressions: "380K Daily", price: 65000, statusText: "Available Now", status: "available", image: "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=600&q=80" },
+                { id: 4, name: "Electronic City Flyover Sign", format: "static", location: "electroniccity", locationName: "Electronic City, Bangalore", dimensions: "14' x 48'", impressions: "250K Daily", price: 95000, statusText: "Available Now", status: "available", image: "https://images.unsplash.com/photo-1542744094-3a31f103e35f?auto=format&fit=crop&w=600&q=80" },
+                { id: 5, name: "Koramangala Sony Junction Screen", format: "digital", location: "koramangala", locationName: "Koramangala, Bangalore", dimensions: "10m x 8m", impressions: "1.2M Daily", price: 210000, statusText: "Booking Fast", status: "warning", image: "https://images.unsplash.com/photo-1617396900799-f4ec2b43c7ae?auto=format&fit=crop&w=600&q=80" },
+                { id: 6, name: "Whitefield ITPL Road Bus Shelter", format: "transit", location: "whitefield", locationName: "Whitefield, Bangalore", dimensions: "6' x 4'", impressions: "65K Daily", price: 45000, statusText: "Booked Out", status: "unavailable", image: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=600&q=80" }
+            ];
+
+            const grid = document.getElementById('grid');
+            const search = document.getElementById('text-search');
+            const filter = document.getElementById('format-filter');
+            const modal = document.getElementById('modal');
+            let selectedId = null;
+
+            function render() {
+                const query = search.value.toLowerCase();
+                const fmt = filter.value;
+                
+                grid.innerHTML = billboards
+                    .filter(b => (fmt === 'all' || b.format === fmt) && (b.name.toLowerCase().includes(query) || b.locationName.toLowerCase().includes(query)))
+                    .map(b => `
+                        <div class="card" style="${selectedId === b.id ? 'border-color: var(--primary);' : ''}">
+                            <img src="${b.image}" alt="${b.name}">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.25rem;">
+                                <span class="badge badge-${b.status}">${b.statusText}</span>
+                                <span style="font-size: 0.72rem; text-transform: uppercase; color: var(--muted); font-weight: 700; letter-spacing: 0.05em;">${b.format}</span>
+                            </div>
+                            <h3 style="font-size: 1.15rem; font-weight: 700; margin-top: 0.25rem;">${b.name}</h3>
+                            <p style="font-size: 0.85rem; margin: 0; color: var(--muted);">${b.locationName} • ${b.dimensions}</p>
+                            <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); padding-top: 0.8rem; margin-top: 0.5rem;">
+                                <strong style="font-size: 1.15rem; color: white;">₹${b.price.toLocaleString('en-IN')}/wk</strong>
+                                <button class="btn select-btn" data-id="${b.id}" style="padding: 0.45rem 0.9rem; font-size: 0.8rem;">Select</button>
+                            </div>
+                        </div>
+                    `).join('');
+            }
+
+            search.addEventListener('input', render);
+            filter.addEventListener('change', render);
+
+            grid.addEventListener('click', (e) => {
+                const btn = e.target.closest('.select-btn');
+                if (btn) {
+                    const b = billboards.find(x => x.id === parseInt(btn.dataset.id));
+                    if (b) {
+                        selectedId = b.id;
+                        document.getElementById('modal-name').textContent = b.name;
+                        document.getElementById('modal-details').textContent = `${b.format.toUpperCase()} • ${b.locationName}`;
+                        document.getElementById('modal-price').textContent = `₹${b.price.toLocaleString('en-IN')}/wk`;
+                        modal.showModal();
+                        render();
+                    }
+                }
+            });
+
+            document.getElementById('modal-close').addEventListener('click', () => { selectedId = null; modal.close(); render(); });
+            
+            document.getElementById('modal-confirm').addEventListener('click', () => {
+                const b = billboards.find(x => x.id === selectedId);
+                if (b) {
+                    const map = { mgroad: 'premium', indiranagar: 'premium', koramangala: 'premium', electroniccity: 'metropolitan', whitefield: 'metropolitan' };
+                    document.getElementById('calc-tier').value = map[b.location] || 'standard';
+                    document.getElementById('calc-upgrade').checked = b.format === 'digital';
+                    calc();
+                    document.getElementById('calculator').scrollIntoView({ behavior: 'smooth' });
+                }
+                selectedId = null;
+                modal.close();
+                render();
+            });
+
+            const weeks = document.getElementById('calc-weeks');
+            const impressions = document.getElementById('calc-impressions');
+            const upgrade = document.getElementById('calc-upgrade');
+            const tier = document.getElementById('calc-tier');
+
+            function calc() {
+                const wk = parseInt(weeks.value);
+                const imp = parseInt(impressions.value);
+                const up = upgrade.checked;
+                const tr = tier.value;
+
+                document.getElementById('weeks-display').textContent = `${wk} ${wk === 1 ? 'Week' : 'Weeks'}`;
+                document.getElementById('impressions-display').textContent = imp.toLocaleString();
+
+                const base = tr === 'premium' ? 150000 : (tr === 'metropolitan' ? 90000 : 50000);
+                const mult = 1 + ((imp - 250000) / 250000) * 0.45;
+                let rate = base * mult;
+                const surcharge = up ? rate * 0.15 : 0;
+                if (up) rate += surcharge;
+
+                const discount = wk >= 8 ? 0.15 : (wk >= 4 ? 0.10 : 0);
+                const net = (rate * wk) * (1 - discount);
+
+                document.getElementById('res-reach').textContent = (imp * wk) >= 1000000 ? `${((imp * wk) / 1000000).toFixed(1)} Million` : `${Math.round((imp * wk) / 1000)} Thousand`;
+                document.getElementById('res-weekly').textContent = `₹${Math.round(base * mult).toLocaleString('en-IN')}`;
+                document.getElementById('res-surcharge').textContent = up ? `+₹${Math.round(surcharge).toLocaleString('en-IN')}` : "₹0";
+                document.getElementById('res-discount').textContent = discount > 0 ? `-${discount * 100}%` : "0%";
+                document.getElementById('res-total').textContent = `₹${Math.round(net).toLocaleString('en-IN')}`;
+            }
+
+            [weeks, impressions].forEach(el => el.addEventListener('input', calc));
+            [upgrade, tier].forEach(el => el.addEventListener('change', calc));
+            document.getElementById('calc-book').addEventListener('click', () => alert("Estimate locked! We'll contact you in 24 hours."));
+
+            render();
+            calc();
+        });
+    </script>
+</body>
+</html>
